@@ -1,13 +1,21 @@
-name: build-and-deploy
+      - name: Check secrets (temporary)
+        env:
+          U: ${{ secrets.DOCKERHUB_USERNAME }}
+          T: ${{ secrets.DOCKERHUB_TOKEN }}
+        run: |
+          test -n "$U" && echo username is set || echo username is EMPTY
+          test -n "$T" && echo token is set || echo token is EMPTY
 
-on:
-  push:
-    branches: [main]
+        name: build-and-deploy
 
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    steps:
+        on:
+        push:
+        branches: [main]
+
+        jobs:
+        deploy:
+        runs-on: ubuntu-latest
+        steps:
       - name: Get the code
         uses: actions/checkout@v4
 
